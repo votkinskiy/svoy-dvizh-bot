@@ -18,8 +18,6 @@ from aiogram.types import (
     BotCommand,
     CallbackQuery,
     FSInputFile,
-    InlineKeyboardButton,
-    InlineKeyboardMarkup,
     MenuButtonWebApp,
     Message,
     ReplyKeyboardRemove,
@@ -143,7 +141,7 @@ async def send_expiring_message(
     bot: Bot,
     chat_id: int,
     text: str,
-    reply_markup: Optional[InlineKeyboardMarkup] = None,
+    reply_markup: Optional[Any] = None,
     photo_id: Optional[str] = None,
     ttl: int = AUTO_DELETE_TTL,
 ) -> Optional[Message]:
@@ -169,7 +167,7 @@ async def send_expiring_message(
         return None
 
 
-def launch_kb(user_id: int) -> InlineKeyboardMarkup:
+def launch_kb(user_id: int) -> Any:
     kb = InlineKeyboardBuilder()
     if WEBAPP_URL:
         kb.button(text="📱 Открыть «Свой Движ»", web_app=WebAppInfo(url=WEBAPP_URL))
@@ -203,7 +201,7 @@ async def cmd_start(message: Message, state: FSMContext) -> None:
     await state.clear()
     if message.from_user.username:
         await db.sync_username(message.from_user.id, message.from_user.username)
-    clear_rm = await message.answer(" ", reply_markup=ReplyKeyboardRemove())
+    clear_rm = await message.answer("🔄", reply_markup=ReplyKeyboardRemove())
     await safe_delete(clear_rm)
     await send_launch_card(message.bot, message.chat.id, message.from_user.id)
 
@@ -533,7 +531,13 @@ async def _send_response_to_author(
         f"👤 <b>{html.escape(responder['name'])}, {responder['age']}</b> из {html.escape(responder['city'])}"
         f"{bio_line}{msg_line}"
     )
-    await send_expiring_message(bot, event["author_id"], caption, reply_markup=kb.as_markup(), photo_id=responder.get("photo_id") or None)
+    await send_expiring_message(
+        bot,
+        event["author_id"],
+        caption,
+        reply_markup=kb.as_markup(),
+        photo_id=responder.get("photo_id") or None,
+    )
 
 
 async def notify_payment_request(bot: Bot, payment_id: int, user_id: int, item_type: str, amount_rub: int) -> None:
