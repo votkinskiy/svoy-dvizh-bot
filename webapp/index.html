@@ -8,91 +8,496 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #FAF8F5; --card: #FFFFFF; --text: #222226; --muted: #7E7E86;
-      --border: #F1ECE6; --grad: linear-gradient(135deg, #FF576C 0%, #FFA053 100%);
-      --btn: #DE7257; --shadow: 0 4px 16px rgba(180,155,140,0.09); --radius: 18px;
+      --bg: #0D0C14;
+      --bg-card: rgba(26, 25, 38, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #F5F5FA;
+      --muted: #9897AC;
+      --btn-grad: linear-gradient(90deg, #FF9924 0%, #E8488A 52%, #9233EA 100%);
+      --tile-grad: linear-gradient(145deg, #FFA931 0%, #F14C7B 55%, #8E36EA 100%);
+      --chip-active: linear-gradient(135deg, #5A3FB8 0%, #8A3BBF 100%);
+      --radius: 18px;
     }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; padding: 0 0 96px 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
-    .container { padding: 12px 15px; max-width: 520px; margin: 0 auto; }
-    .hero { background: var(--grad); border-radius: 22px; padding: 18px 20px; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(255,87,108,0.22); }
-    .hero-title { font-size: 22px; font-weight: 800; margin: 0; }
-    .hero-sub { font-size: 12.5px; opacity: 0.92; margin-top: 3px; }
-    .hero-pin { width: 54px; height: 54px; border-radius: 18px; flex-shrink: 0; background: rgba(255,255,255,0.24); border: 1px solid rgba(255,255,255,0.42); display: flex; align-items: center; justify-content: center; }
-    .hero-pin svg { width: 32px; height: 32px; }
-    .city-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-    .city-pill { display: flex; align-items: center; gap: 6px; background: #fff; padding: 7px 12px; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .city-select { border: none; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--text); outline: none; }
-    .city-count { font-size: 12px; color: var(--muted); }
-    .btn-mini { border: 1px solid var(--border); background: #fff; border-radius: 18px; padding: 7px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
-    .chip { padding: 7px 12px; border-radius: 999px; background: #F4EFEA; border: none; font-size: 12.5px; font-weight: 600; color: #3D3D44; cursor: pointer; }
-    .chip.active { background: var(--grad); color: #fff; }
-    .card { background: var(--card); border-radius: var(--radius); padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .card.boosted { border: 1.5px solid #F7C7AE; background: linear-gradient(180deg,#fff 0%,#FFFBF8 100%); }
-    .top-tag { display: inline-block; font-size: 10.5px; font-weight: 700; color: #C86D4A; background: #FDF1E6; padding: 3px 9px; border-radius: 10px; margin-bottom: 8px; }
-    .card-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .card-title { font-size: 15.5px; font-weight: 800; margin: 0; }
-    .card-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .avatar { width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; background: #FFF0EB; color: var(--btn); font-weight: 700; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .card-desc { font-size: 14px; margin: 0 0 10px; white-space: pre-wrap; }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .tag { font-size: 11.5px; color: #676770; background: #F5F2EE; padding: 4px 10px; border-radius: 10px; }
-    .btn-primary { width: 100%; border: none; border-radius: 13px; padding: 12px; background: var(--btn); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .btn-secondary { width: 100%; border: 1px solid var(--border); border-radius: 13px; padding: 10px; background: #F6F3EF; color: #4A4A52; font-size: 13px; font-weight: 600; cursor: pointer; }
+
+    body {
+      margin: 0;
+      padding: 0 0 96px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 22% 10%, rgba(124, 58, 237, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 14%, rgba(244, 114, 182, 0.16), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(147, 51, 234, 0.18), transparent 45%);
+      background-attachment: fixed;
+    }
+
+    .container { padding: 12px 14px; max-width: 520px; margin: 0 auto; }
+
+    /* Верхняя строка: город + радар */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .city-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .city-pin { color: #F472B6; font-size: 13px; }
+    .city-select {
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .city-select option { background: #191825; color: #F5F5FA; }
+
+    .radar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      background: rgba(34, 28, 52, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+    .radar-pill.on {
+      border-color: rgba(168, 85, 247, 0.7);
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.35), inset 0 0 10px rgba(52, 211, 153, 0.14);
+    }
+    .radar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6B7280;
+    }
+    .radar-pill.on .radar-dot {
+      background: #34D399;
+      box-shadow: 0 0 8px #34D399;
+    }
+
+    /* Заголовок СВОЙ ДВИЖ */
+    .brand-hero {
+      text-align: center;
+      margin: 4px 0 18px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #98B1FF 0%, #D49BFF 48%, #FFA28B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(168, 85, 247, 0.32));
+    }
+    .sparkle-l { color: #B69CFF; font-size: 16px; transform: translateY(6px); }
+    .sparkle-r { color: #FFB55A; font-size: 18px; transform: translateY(-8px); }
+
+    /* 4 быстрые плитки */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .q-tile {
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      border-radius: 16px;
+      padding: 12px 6px 10px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.2s;
+    }
+    .q-tile:active { transform: scale(0.96); }
+    .q-tile.primary {
+      background: var(--tile-grad);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 20px rgba(241, 76, 123, 0.32);
+    }
+    .q-ico {
+      font-size: 22px;
+      line-height: 1;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .q-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #EA4C7E;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .q-title { font-size: 11.5px; font-weight: 700; line-height: 1.2; }
+    .q-sub { font-size: 9.5px; color: var(--muted); line-height: 1.15; }
+    .q-tile.primary .q-sub { color: rgba(255, 255, 255, 0.88); }
+
+    /* Чипы категорий */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      color: #D7D6E4;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--chip-active);
+      border-color: rgba(196, 154, 255, 0.6);
+      color: #FFFFFF;
+      box-shadow: 0 0 14px rgba(138, 59, 191, 0.42);
+    }
+
+    /* Карточка движа */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .card.boosted {
+      border-color: rgba(244, 114, 182, 0.55);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
+    }
+    .top-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFD7A8;
+      background: rgba(255, 153, 36, 0.16);
+      border: 1px solid rgba(255, 153, 36, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .card-author-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #FF9924, #9233EA);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .avatar.lg { width: 46px; height: 46px; font-size: 18px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card-meta { font-size: 12.5px; color: var(--muted); }
+    .card-desc {
+      font-size: 13.8px;
+      color: #DCDCE8;
+      margin: 0 0 13px;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      color: #A7A6BA;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .card-extra-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .link-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+    .link-btn:active { color: #FFFFFF; }
+
+    /* Кнопки */
+    .btn-join {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(232, 72, 138, 0.35);
+      transition: transform 0.1s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn-join:active { transform: scale(0.97); }
+    .btn-join:disabled { opacity: 0.5; cursor: default; }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--btn-grad);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(232, 72, 138, 0.3);
+    }
+    .btn-primary:disabled { opacity: 0.5; }
+
+    .btn-secondary {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
     .btn-row { display: flex; gap: 8px; margin-top: 8px; }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .input, .textarea, .select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1px solid #E8E1D9; font-size: 14px; font-family: inherit; background: #fff; }
-    .textarea { min-height: 82px; resize: vertical; }
-    .section-title { font-size: 16px; font-weight: 800; margin: 0 0 10px; }
-    .empty { text-align: center; padding: 30px 16px; background: #fff; border-radius: var(--radius); border: 1px solid var(--border); color: var(--muted); }
-    .nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); max-width: 496px; margin: 0 auto; background: rgba(255,255,255,0.96); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 8px 26px rgba(120,100,90,0.12); display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px; z-index: 100; }
-    .nav-btn { border: none; background: transparent; border-radius: 14px; display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: 10.5px; font-weight: 600; cursor: pointer; padding: 6px 2px; }
-    .nav-btn.active { background: #FCEEE9; color: var(--btn); }
-    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: #222226; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; z-index: 999; display: none; max-width: 92%; text-align: center; }
+
+    /* Формы */
+    .section-title { font-size: 17px; font-weight: 800; margin: 0 0 12px; color: #FFFFFF; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(13, 12, 20, 0.75);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-color: #A855F7; }
+    .textarea { min-height: 84px; resize: vertical; }
+    .select option { background: #191825; color: #F5F5FA; }
+
+    .empty {
+      text-align: center;
+      padding: 30px 16px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Плавающая нижняя панель */
+    .nav {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      max-width: 496px;
+      margin: 0 auto;
+      background: rgba(24, 23, 36, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px;
+      z-index: 100;
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 7px 4px;
+      transition: all 0.18s;
+    }
+    .nav-btn .ico { font-size: 19px; line-height: 1; }
+    .nav-btn.active {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .toast {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(34, 30, 54, 0.96);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 999;
+      display: none;
+      max-width: 92%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
     .hidden { display: none !important; }
-    code { background: #F5F2EE; padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+    code {
+      display: block;
+      word-break: break-all;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: #D8B4FE;
+    }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
+
   <div class="container">
-    <div class="hero">
-      <div>
-        <h1 class="hero-title">СВОЙ ДВИЖ</h1>
-        <div class="hero-sub">Компания на сегодня в твоём городе ✨</div>
+    <div id="top-bar" class="top-bar hidden">
+      <div class="city-pill">
+        <span class="city-pin">📍</span>
+        <select id="city-select" class="city-select"></select>
       </div>
-      <div class="hero-pin">
-        <svg viewBox="0 0 64 64" fill="none">
-          <path d="M32 6C19.85 6 10 15.85 10 28C10 41.2 26.8 53.1 30.8 55.7C31.53 56.17 32.47 56.17 33.2 55.7C37.2 53.1 54 41.2 54 28C54 15.85 44.15 6 32 6Z" fill="#fff"/>
-          <circle cx="32" cy="27" r="9.5" fill="#FF6E5E"/>
-          <circle cx="32" cy="27" r="4.5" fill="#fff"/>
-        </svg>
-      </div>
+      <button id="radar-btn" class="radar-pill" onclick="toggleRadar()">
+        <span class="radar-dot"></span>
+        <span id="radar-label">Радар: ВЫКЛ</span>
+      </button>
+    </div>
+
+    <div class="brand-hero">
+      <span class="sparkle-l">✦</span>
+      <h1 class="brand-title">СВОЙ ДВИЖ</h1>
+      <span class="sparkle-r">✨</span>
     </div>
 
     <div id="view-status" class="empty">⏳ Загружаем приложение...</div>
 
     <div id="view-register" class="card hidden">
-      <div class="section-title">Анкета (30 сек)</div>
-      <div class="field"><label>Имя</label><input id="reg-name" class="input" maxlength="30" /></div>
-      <div class="field"><label>Возраст</label><input id="reg-age" class="input" type="number" min="16" max="80" /></div>
+      <div class="section-title">Быстрая анкета (30 сек)</div>
+      <p id="reg-warn" style="font-size:12.5px;color:#FDA4AF;margin-top:0;" class="hidden"></p>
+      <div class="field"><label>Как тебя зовут?</label><input id="reg-name" class="input" maxlength="30" placeholder="Артём" /></div>
+      <div class="field"><label>Возраст (16–80)</label><input id="reg-age" class="input" type="number" min="16" max="80" placeholder="23" /></div>
       <div class="field"><label>Город</label><input id="reg-city" class="input" maxlength="40" value="Воткинск" /></div>
-      <div class="field"><label>О себе</label><textarea id="reg-bio" class="textarea" maxlength="200"></textarea></div>
-      <button id="btn-register" class="btn-primary">Сохранить</button>
+      <div class="field"><label>Коротко о себе</label><textarea id="reg-bio" class="textarea" maxlength="200" placeholder="Люблю ночные покатушки, кофе и хорошую компанию"></textarea></div>
+      <button id="btn-register" class="btn-primary">Сохранить и открыть ленту</button>
     </div>
 
     <div id="view-feed" class="hidden">
-      <div class="city-bar">
-        <div class="city-pill">
-          <span>📍</span>
-          <select id="city-select" class="city-select"></select>
-          <span id="city-count" class="city-count"></span>
-        </div>
-        <button class="btn-mini" onclick="loadRoulette()">🎲 Рулетка</button>
+      <div class="quick-grid">
+        <button class="q-tile primary" onclick="switchTab('create')">
+          <div class="q-ico"><span class="q-plus">+</span></div>
+          <div class="q-title">Создать движ</div>
+        </button>
+        <button class="q-tile" onclick="loadRoulette()">
+          <div class="q-ico">🎲</div>
+          <div class="q-title">Рулетка</div>
+          <div class="q-sub">Случайная встреча</div>
+        </button>
+        <button class="q-tile" onclick="switchTab('refs')">
+          <div class="q-ico">🎁</div>
+          <div class="q-title">ТОП / Друзья</div>
+          <div class="q-sub">Буст за рефов</div>
+        </button>
+        <button class="q-tile" onclick="switchTab('profile')">
+          <div class="q-ico">👑</div>
+          <div class="q-title">VIP & Пропуск</div>
+          <div class="q-sub">Безлимит</div>
+        </button>
       </div>
+
       <div id="chips" class="chips"></div>
       <div id="feed-list"></div>
     </div>
@@ -100,11 +505,24 @@
     <div id="view-create" class="card hidden">
       <div class="section-title">Новый движ</div>
       <div class="field"><label>Категория</label><select id="cr-cat" class="select"></select></div>
-      <div class="field"><label>Время</label><select id="cr-time" class="select"><option value="now">⚡ Прямо сейчас (6 ч)</option><option value="evening" selected>🌙 Сегодня вечером (12 ч)</option><option value="tomorrow">📅 Завтра (24 ч)</option></select></div>
-      <div class="field"><label>Формат</label><select id="cr-fmt" class="select"><option value="1on1">👤 1 на 1</option><option value="group">👥 Компания (2–4 чел.)</option></select></div>
+      <div class="field">
+        <label>Когда встречаемся?</label>
+        <select id="cr-time" class="select">
+          <option value="now">⚡ Прямо сейчас (6 ч)</option>
+          <option value="evening" selected>🌙 Сегодня вечером (12 ч)</option>
+          <option value="tomorrow">📅 Завтра (24 ч)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Формат</label>
+        <select id="cr-fmt" class="select">
+          <option value="1on1">👤 1 на 1</option>
+          <option value="group">👥 Компания (2–4 чел.)</option>
+        </select>
+      </div>
       <div class="field"><label>Город</label><input id="cr-city" class="input" maxlength="40" /></div>
-      <div class="field"><label>Описание</label><textarea id="cr-desc" class="textarea" maxlength="200"></textarea></div>
-      <button id="btn-create" class="btn-primary">Опубликовать</button>
+      <div class="field"><label>План на встречу (5–200 символов)</label><textarea id="cr-desc" class="textarea" maxlength="200" placeholder="Еду кататься по вечернему городу, заедем за кофе. Кто со мной?"></textarea></div>
+      <button id="btn-create" class="btn-primary">Опубликовать движ</button>
     </div>
 
     <div id="view-my" class="hidden">
@@ -122,208 +540,485 @@
   </div>
 
   <nav id="bottom-nav" class="nav hidden">
-    <button class="nav-btn active" data-tab="feed"><span>🔥</span><span>Лента</span></button>
-    <button class="nav-btn" data-tab="create"><span>➕</span><span>Создать</span></button>
-    <button class="nav-btn" data-tab="my"><span>📋</span><span>Движи</span></button>
-    <button class="nav-btn" data-tab="refs"><span>🎁</span><span>ТОП</span></button>
-    <button class="nav-btn" data-tab="profile"><span>👤</span><span>VIP</span></button>
+    <button class="nav-btn active" data-tab="feed"><span class="ico">🔥</span><span>Лента</span></button>
+    <button class="nav-btn" data-tab="my"><span class="ico">📋</span><span>Движи</span></button>
+    <button class="nav-btn" data-tab="refs"><span class="ico">🎁</span><span>ТОП</span></button>
+    <button class="nav-btn" data-tab="profile"><span class="ico">👤</span><span>Профиль</span></button>
   </nav>
 
   <script>
     const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-    if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+    if (tg) {
+      try {
+        tg.ready();
+        tg.expand();
+        if (tg.setHeaderColor) tg.setHeaderColor("#0D0C14");
+        if (tg.setBackgroundColor) tg.setBackgroundColor("#0D0C14");
+      } catch (e) {}
+    }
+
     const startParam = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? String(tg.initDataUnsafe.start_param) : "";
     const refFromStart = startParam.startsWith("ref_") ? Number(startParam.slice(4)) || 0 : 0;
 
-    const state = { me: null, categories: [], activeCities: [], selectedCity: "", selectedCat: "all", prices: {}, payDetails: "", botUsername: "" };
+    const state = {
+      me: null,
+      categories: [],
+      activeCities: [],
+      selectedCity: "",
+      selectedCat: "all",
+      prices: {},
+      payDetails: "",
+      botUsername: ""
+    };
 
     function toast(msg) {
       const el = document.getElementById("toast");
-      el.textContent = msg; el.style.display = "block";
-      clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(function () { el.style.display = "none"; }, 3200);
     }
+
+    function haptic(type) {
+      try {
+        if (!tg || !tg.HapticFeedback) return;
+        if (type === "success" || type === "error") tg.HapticFeedback.notificationOccurred(type);
+        else tg.HapticFeedback.impactOccurred(type || "light");
+      } catch (e) {}
+    }
+
     function esc(s) {
-      return String(s || "").replace(/&/g,"\x26amp;").replace(/</g,"\x26lt;").replace(/>/g,"\x26gt;").replace(/"/g,"\x26quot;");
+      return String(s || "")
+        .replace(/&/g, "\x26amp;")
+        .replace(/</g, "\x26lt;")
+        .replace(/>/g, "\x26gt;")
+        .replace(/"/g, "\x26quot;");
     }
-    async function api(path, opts = {}) {
-      const headers = Object.assign({ "X-Telegram-Init-Data": (tg && tg.initData) ? tg.initData : "" }, opts.body ? { "Content-Type": "application/json" } : {});
-      const res = await fetch(path, Object.assign({}, opts, { headers }));
-      const data = await res.json().catch(() => ({}));
+
+    async function api(path, opts) {
+      const o = opts || {};
+      const headers = Object.assign(
+        { "X-Telegram-Init-Data": (tg && tg.initData) ? tg.initData : "" },
+        o.body ? { "Content-Type": "application/json" } : {}
+      );
+      const res = await fetch(path, Object.assign({}, o, { headers: headers }));
+      const data = await res.json().catch(function () { return {}; });
       if (!res.ok && res.status !== 402) throw new Error(data.error || ("Ошибка " + res.status));
       data._status = res.status;
       return data;
     }
-    function avatar(uid, name, hasPhoto) {
+
+    function avatar(uid, name, hasPhoto, large) {
       const ch = esc((name || "?").trim().charAt(0).toUpperCase());
-      if (hasPhoto) return '<div class="avatar"><img src="/api/avatar/' + uid + '" onerror="this.remove();this.parentNode.textContent=\'' + ch + '\'"/></div>';
-      return '<div class="avatar">' + ch + '</div>';
+      const cls = large ? "avatar lg" : "avatar";
+      if (hasPhoto) {
+        return '<div class="' + cls + '"><img src="/api/avatar/' + uid + '" alt="" onerror="this.parentNode.textContent=this.dataset.l;this.remove()" data-l="' + ch + '" /></div>';
+      }
+      return '<div class="' + cls + '">' + ch + '</div>';
     }
+
+    function updateRadarUi() {
+      if (!state.me) return;
+      const btn = document.getElementById("radar-btn");
+      const lbl = document.getElementById("radar-label");
+      const isOn = !!state.me.radar_enabled;
+      btn.classList.toggle("on", isOn);
+      lbl.textContent = isOn ? "Радар: ВКЛ" : "Радар: ВЫКЛ";
+    }
+
     function switchTab(tab) {
-      ["feed","create","my","refs","profile"].forEach(t => document.getElementById("view-" + t).classList.toggle("hidden", t !== tab));
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      ["feed", "create", "my", "refs", "profile"].forEach(function (t) {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".nav-btn").forEach(function (b) {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+      haptic("light");
       if (tab === "feed") loadFeed();
       if (tab === "my") loadMyEvents();
       if (tab === "refs") renderRefs();
       if (tab === "profile") renderProfile();
     }
-    function renderEventCard(ev, opts = {}) {
+
+    function renderEventCard(ev, badgeText) {
       const top = ev.is_boosted ? '<div class="top-tag">🚀 В ТОПЕ</div>' : "";
+      const badge = badgeText ? '<div class="top-tag">' + badgeText + '</div> ' : "";
       const vip = ev.author_vip ? " 👑" : "";
       const karma = ev.author_karma > 0 ? (" • 🏆 " + ev.author_karma) : "";
-      const actions = ev.is_mine
-        ? '<button class="btn-secondary" onclick="switchTab(\'my\')">Управлять в «Движи»</button>'
-        : '<button class="btn-primary" onclick="respond(' + ev.id + ', false, this)">Присоединиться</button>' +
-          '<div class="btn-row">' +
-            '<button class="btn-secondary" onclick="superRespond(' + ev.id + ')">💌 Супер-отклик</button>' +
-            '<button class="btn-secondary" onclick="reportEv(' + ev.id + ')">⚠️ Жалоба</button>' +
+      const btnHtml = ev.is_mine
+        ? '<button class="btn-join" onclick="switchTab(\'my\')">Управлять</button>'
+        : '<button class="btn-join" onclick="respond(' + ev.id + ', false, this)">Присоединиться</button>';
+      const extraHtml = ev.is_mine
+        ? ""
+        : '<div class="card-extra-actions">' +
+            '<button class="link-btn" onclick="superRespond(' + ev.id + ')">💌 Супер-отклик</button>' +
+            '<button class="link-btn" onclick="reportEv(' + ev.id + ')">⚠️ Пожаловаться</button>' +
           '</div>';
-      return '<div class="card ' + (ev.is_boosted ? "boosted" : "") + '" id="ev-' + ev.id + '">' +
-        (opts.badge ? '<div class="top-tag">' + opts.badge + '</div>' : "") + top +
-        '<div class="card-head"><div><div class="card-title">' + esc(ev.category) + '</div><div class="card-meta">' + esc(ev.author_name) + ', ' + ev.author_age + vip + karma + ' • ⏳ ' + esc(ev.time_left) + '</div></div>' + avatar(ev.author_id, ev.author_name, ev.has_photo) + '</div>' +
-        '<p class="card-desc">' + esc(ev.description) + '</p>' +
-        '<div class="card-tags"><span class="tag">' + esc(ev.format_type) + '</span><span class="tag">' + esc(ev.time_label) + '</span></div>' +
-        actions + '</div>';
+
+      return (
+        '<div class="card ' + (ev.is_boosted ? "boosted" : "") + '" id="ev-' + ev.id + '">' +
+          badge + top +
+          '<div class="card-title">' + esc(ev.category) + '</div>' +
+          '<div class="card-author-row">' +
+            avatar(ev.author_id, ev.author_name, ev.has_photo, false) +
+            '<div class="card-meta">' + esc(ev.author_name) + ', ' + ev.author_age + vip + karma + ' • ⏳ ' + esc(ev.time_left) + '</div>' +
+          '</div>' +
+          '<p class="card-desc">' + esc(ev.description) + '</p>' +
+          '<div class="card-footer">' +
+            '<div class="card-tags">' +
+              '<span class="tag">' + esc(ev.format_type) + '</span>' +
+              '<span class="tag">' + esc(ev.time_label) + '</span>' +
+            '</div>' +
+            btnHtml +
+          '</div>' +
+          extraHtml +
+        '</div>'
+      );
     }
+
     async function loadFeed() {
       const el = document.getElementById("feed-list");
-      el.innerHTML = '<div class="empty">Загрузка...</div>';
-      const data = await api("/api/feed?city=" + encodeURIComponent(state.selectedCity) + "&cat=" + encodeURIComponent(state.selectedCat));
-      document.getElementById("city-count").textContent = "• " + data.total_in_city;
-      const chips = document.getElementById("chips");
-      let ch = '<button class="chip ' + (state.selectedCat==="all"?"active":"") + '" onclick="setCat(\'all\')">🔥 Все</button>';
-      state.categories.forEach(c => { ch += '<button class="chip ' + (state.selectedCat===c.code?"active":"") + '" onclick="setCat(\'' + c.code + '\')">' + esc(c.label) + '</button>'; });
-      chips.innerHTML = ch;
-      el.innerHTML = data.events.length ? data.events.map(ev => renderEventCard(ev)).join("") : '<div class="empty">Пока нет движей в этом городе.</div>';
-    }
-    function setCat(c) { state.selectedCat = c; loadFeed(); }
-    async function loadRoulette() {
-      const el = document.getElementById("feed-list");
-      const data = await api("/api/roulette");
-      el.innerHTML = data.event ? renderEventCard(data.event, { badge: "🎲 РУЛЕТКА" }) : '<div class="empty">Нет случайных движей.</div>';
-    }
-    async function respond(id, isSuper, btn, msgText = "") {
-      if (btn) btn.disabled = true;
+      el.innerHTML = '<div class="empty">Загружаем движи...</div>';
       try {
-        const data = await api("/api/events/" + id + "/respond", { method: "POST", body: JSON.stringify({ message: msgText }) });
-        if (data._status === 402) {
-          await requestSbp("super", id, msgText);
+        const url = "/api/feed?city=" + encodeURIComponent(state.selectedCity) + "&cat=" + encodeURIComponent(state.selectedCat);
+        const data = await api(url);
+        const counts = data.cat_counts || {};
+        const chips = document.getElementById("chips");
+        let ch = '<button class="chip ' + (state.selectedCat === "all" ? "active" : "") + '" onclick="setCat(\'all\')">🔥 Все (' + (counts.all || 0) + ')</button>';
+        state.categories.forEach(function (c) {
+          const cnt = counts[c.code] || 0;
+          const suffix = cnt > 0 ? (" (" + cnt + ")") : "";
+          ch += '<button class="chip ' + (state.selectedCat === c.code ? "active" : "") + '" onclick="setCat(\'' + c.code + '\')">' + esc(c.label) + suffix + '</button>';
+        });
+        chips.innerHTML = ch;
+
+        if (!data.events.length) {
+          el.innerHTML =
+            '<div class="empty">' +
+              '<div style="font-size:32px;margin-bottom:8px;">🌙</div>' +
+              '<div style="font-weight:700;color:#fff;margin-bottom:6px;">Пока нет движей в «' + esc(data.city) + '»</div>' +
+              '<div style="font-size:13px;margin-bottom:14px;">Закинь свой план первым — люди рядом сразу увидят его!</div>' +
+              '<button class="btn-primary" onclick="switchTab(\'create\')">+ Создать движ</button>' +
+            '</div>';
           return;
         }
-        toast("Отклик отправлен! Ждите ответ в чате бота.");
-        const c = document.getElementById("ev-" + id); if (c) c.remove();
-      } catch (e) { toast(e.message); if (btn) btn.disabled = false; }
+        el.innerHTML = data.events.map(function (ev) { return renderEventCard(ev, ""); }).join("");
+      } catch (e) {
+        el.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+      }
     }
+
+    function setCat(c) {
+      state.selectedCat = c;
+      haptic("light");
+      loadFeed();
+    }
+
+    async function loadRoulette() {
+      haptic("light");
+      const el = document.getElementById("feed-list");
+      el.innerHTML = '<div class="empty">🎲 Крутим рулетку...</div>';
+      try {
+        const data = await api("/api/roulette");
+        el.innerHTML = data.event
+          ? renderEventCard(data.event, "🎲 РУЛЕТКА")
+          : '<div class="empty">Пока нет случайных движей. Попробуй создать свой!</div>';
+      } catch (e) {
+        el.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+      }
+    }
+
+    async function respond(id, isSuper, btn, msgText) {
+      if (btn) btn.disabled = true;
+      try {
+        const data = await api("/api/events/" + id + "/respond", {
+          method: "POST",
+          body: JSON.stringify({ message: msgText || "" })
+        });
+        if (data._status === 402) {
+          await requestSbp("super", id, msgText || "");
+          if (btn) btn.disabled = false;
+          return;
+        }
+        haptic("success");
+        toast("Отклик отправлен! Как автор примет — бот пришлёт контакт.");
+        const c = document.getElementById("ev-" + id);
+        if (c) c.remove();
+      } catch (e) {
+        haptic("error");
+        toast(e.message);
+        if (btn) btn.disabled = false;
+      }
+    }
+
     async function superRespond(id) {
-      const txt = prompt("Сообщение автору (до 120 символов):");
+      const txt = prompt("Короткое сообщение автору (до 120 символов):");
       if (!txt || txt.trim().length < 3) return;
       await respond(id, true, null, txt.trim().slice(0, 120));
     }
+
     async function reportEv(id) {
-      await api("/api/events/" + id + "/report", { method: "POST" });
-      toast("Жалоба отправлена.");
-      const c = document.getElementById("ev-" + id); if (c) c.remove();
+      try {
+        await api("/api/events/" + id + "/report", { method: "POST" });
+        toast("Жалоба отправлена модераторам.");
+        const c = document.getElementById("ev-" + id);
+        if (c) c.remove();
+      } catch (e) {
+        toast(e.message);
+      }
     }
+
     async function loadMyEvents() {
       const el = document.getElementById("my-list");
-      const data = await api("/api/my-events");
-      if (!data.events.length) { el.innerHTML = '<div class="empty">Нет активных движей.</div>'; return; }
-      el.innerHTML = data.events.map(ev =>
-        '<div class="card ' + (ev.is_boosted?"boosted":"") + '">' +
-          '<div class="card-title">' + esc(ev.category) + '</div>' +
-          '<div class="card-meta">📍 ' + esc(ev.city) + ' • ⏳ ' + esc(ev.time_left) + '</div>' +
-          '<p class="card-desc">' + esc(ev.description) + '</p>' +
-          '<div class="btn-row">' +
-            '<button class="btn-secondary" onclick="editEv(' + ev.id + ')">✏️ Текст</button>' +
-            '<button class="btn-secondary" onclick="requestSbp(\'boost\',' + ev.id + ')">🚀 ТОП ' + state.prices.boost + '₽</button>' +
-            '<button class="btn-secondary" onclick="requestSbp(\'mega\',' + ev.id + ')">📣 ' + state.prices.mega + '₽</button>' +
-          '</div>' +
-          '<div class="btn-row">' +
-            (state.me.free_boosts > 0 ? '<button class="btn-primary" onclick="freeBoost(' + ev.id + ')">🎁 Буст (' + state.me.free_boosts + ')</button>' : '') +
-            '<button class="btn-primary" onclick="finishEv(' + ev.id + ')">🏁 Закончить</button>' +
-            '<button class="btn-secondary" onclick="delEv(' + ev.id + ')">🗑</button>' +
-          '</div>' +
-        '</div>'
-      ).join("");
+      el.innerHTML = '<div class="empty">Загружаем...</div>';
+      try {
+        const data = await api("/api/my-events");
+        if (!data.events.length) {
+          el.innerHTML =
+            '<div class="empty">' +
+              '<div style="font-weight:700;color:#fff;margin-bottom:6px;">Нет активных движей</div>' +
+              '<button class="btn-primary" style="margin-top:10px" onclick="switchTab(\'create\')">+ Создать движ</button>' +
+            '</div>';
+          return;
+        }
+        el.innerHTML = data.events.map(function (ev) {
+          const boostBtn = state.me.free_boosts > 0
+            ? '<button class="btn-primary" onclick="freeBoost(' + ev.id + ')">🎁 Буст (' + state.me.free_boosts + ')</button>'
+            : "";
+          return (
+            '<div class="card ' + (ev.is_boosted ? "boosted" : "") + '">' +
+              (ev.is_boosted ? '<div class="top-tag">🚀 В ТОПЕ</div>' : "") +
+              '<div class="card-title">' + esc(ev.category) + '</div>' +
+              '<div class="card-meta" style="margin-bottom:8px">📍 ' + esc(ev.city) + ' • ⏳ ' + esc(ev.time_left) + '</div>' +
+              '<p class="card-desc">' + esc(ev.description) + '</p>' +
+              '<div class="btn-row">' +
+                '<button class="btn-secondary" onclick="editEv(' + ev.id + ')">✏️ Текст</button>' +
+                '<button class="btn-secondary" onclick="requestSbp(\'boost\',' + ev.id + ')">🚀 ТОП ' + state.prices.boost + '₽</button>' +
+                '<button class="btn-secondary" onclick="requestSbp(\'mega\',' + ev.id + ')">📣 ' + state.prices.mega + '₽</button>' +
+              '</div>' +
+              '<div class="btn-row">' +
+                boostBtn +
+                '<button class="btn-primary" onclick="finishEv(' + ev.id + ')">🏁 Закончить</button>' +
+                '<button class="btn-secondary" onclick="delEv(' + ev.id + ')">🗑</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      } catch (e) {
+        el.innerHTML = '<div class="empty">' + esc(e.message) + '</div>';
+      }
     }
+
     async function editEv(id) {
-      const d = prompt("Новый текст (5–200 символов):");
+      const d = prompt("Новый текст движа (5–200 символов):");
       if (!d) return;
-      await api("/api/events/" + id, { method: "PATCH", body: JSON.stringify({ description: d.trim() }) });
-      toast("Обновлено"); loadMyEvents();
+      try {
+        await api("/api/events/" + id, { method: "PATCH", body: JSON.stringify({ description: d.trim() }) });
+        toast("Описание обновлено");
+        loadMyEvents();
+      } catch (e) { toast(e.message); }
     }
+
     async function freeBoost(id) {
-      await api("/api/events/" + id + "/free-boost", { method: "POST" });
-      toast("🚀 Буст активирован!"); await refreshMe(); loadMyEvents();
+      try {
+        await api("/api/events/" + id + "/free-boost", { method: "POST" });
+        haptic("success");
+        toast("🚀 Движ поднят в ТОП!");
+        await refreshMe();
+        loadMyEvents();
+      } catch (e) { toast(e.message); }
     }
-    async function finishEv(id) { await api("/api/events/" + id + "/finish", { method: "POST" }); toast("Завершён"); loadMyEvents(); }
-    async function delEv(id) { await api("/api/events/" + id, { method: "DELETE" }); toast("Удалён"); loadMyEvents(); }
-    async function requestSbp(itemType, targetId = 0, extraText = "") {
-      const r = await api("/api/sbp-request", { method: "POST", body: JSON.stringify({ item_type: itemType, target_id: targetId, extra_text: extraText }) });
-      toast("Заявка #" + r.payment_id + " (" + r.amount_rub + "₽) отправлена админу. Реквизиты пришли в бот.");
+
+    async function finishEv(id) {
+      try {
+        await api("/api/events/" + id + "/finish", { method: "POST" });
+        toast("🏁 Движ завершён");
+        loadMyEvents();
+      } catch (e) { toast(e.message); }
     }
+
+    async function delEv(id) {
+      try {
+        await api("/api/events/" + id, { method: "DELETE" });
+        toast("🗑 Движ удалён");
+        loadMyEvents();
+      } catch (e) { toast(e.message); }
+    }
+
+    async function requestSbp(itemType, targetId, extraText) {
+      try {
+        const r = await api("/api/sbp-request", {
+          method: "POST",
+          body: JSON.stringify({ item_type: itemType, target_id: targetId || 0, extra_text: extraText || "" })
+        });
+        haptic("success");
+        toast("Заявка #" + r.payment_id + " (" + r.amount_rub + "₽) создана. Оплата: " + r.pay_details);
+      } catch (e) { toast(e.message); }
+    }
+
     function renderRefs() {
       const u = state.me;
       const link = "https://t.me/" + state.botUsername + "?start=ref_" + u.user_id;
       document.getElementById("refs-box").innerHTML =
-        '<div class="section-title">🎁 Рефералы и ТОП</div>' +
-        '<p class="card-meta">Приглашено: <b>' + u.referrals_count + '</b> • До буста: <b>' + u.refs_to_boost + '</b> • Бустов: <b>' + u.free_boosts + '</b></p>' +
-        '<div class="field"><label>Ссылка</label><code>' + esc(link) + '</code></div>' +
-        '<button class="btn-primary" onclick="navigator.clipboard?.writeText(\'' + link + '\');toast(\'Скопировано\')">Скопировать ссылку</button>';
+        '<div class="section-title">🎁 Рефералы и бесплатный ТОП</div>' +
+        '<p class="card-desc">Зови друзей в «Свой Движ» — за каждых 2 друзей ты получаешь бесплатный буст движа в ТОП на 24 часа.</p>' +
+        '<div class="card-tags" style="margin-bottom:14px">' +
+          '<span class="tag">👥 Приглашено: ' + u.referrals_count + '</span>' +
+          '<span class="tag">🎯 До буста: ' + u.refs_to_boost + '</span>' +
+          '<span class="tag">🚀 Доступно бустов: ' + u.free_boosts + '</span>' +
+        '</div>' +
+        '<div class="field"><label>Твоя ссылка</label><code>' + esc(link) + '</code></div>' +
+        '<button class="btn-primary" onclick="copyRef(\'' + link + '\')">Скопировать ссылку</button>';
     }
+
+    function copyRef(link) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link);
+      }
+      haptic("success");
+      toast("Ссылка скопирована!");
+    }
+
     function renderProfile() {
       const u = state.me;
       document.getElementById("profile-box").innerHTML =
-        '<div class="card-head"><div><div class="card-title">' + esc(u.name) + ', ' + u.age + (u.is_vip?" 👑":"") + '</div><div class="card-meta">📍 ' + esc(u.city) + ' • 🏆 ' + u.karma + '</div></div>' + avatar(u.user_id, u.name, u.has_photo) + '</div>' +
-        '<p class="card-desc">' + esc(u.bio) + '</p>' +
-        '<button class="btn-secondary" style="margin-bottom:8px" onclick="toggleRadar()">' + (u.radar_enabled ? "🔔 Радар: ВКЛ" : "🔕 Радар: ВЫКЛ") + '</button>' +
-        '<button class="btn-primary" style="margin-bottom:8px" onclick="requestSbp(\'vip\')">👑 VIP 30 дней — ' + state.prices.vip + ' ₽ (СБП)</button>' +
-        '<button class="btn-secondary" onclick="requestSbp(\'daypass\')">⚡ Пропуск 24ч — ' + state.prices.daypass + ' ₽ (СБП)</button>';
+        '<div class="card-author-row" style="margin-bottom:12px">' +
+          avatar(u.user_id, u.name, u.has_photo, true) +
+          '<div>' +
+            '<div class="card-title" style="margin-bottom:2px">' + esc(u.name) + ', ' + u.age + (u.is_vip ? " 👑" : "") + '</div>' +
+            '<div class="card-meta">📍 ' + esc(u.city) + ' • @' + esc(u.username) + ' • 🏆 ' + u.karma + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<p class="card-desc">' + esc(u.bio || "Без описания") + '</p>' +
+        '<button class="btn-secondary" style="margin-bottom:10px" onclick="toggleRadar()">' + (u.radar_enabled ? "🔔 Радар новых движей: ВКЛ" : "🔕 Радар новых движей: ВЫКЛ") + '</button>' +
+        '<div class="section-title" style="font-size:15px;margin-top:6px">👑 VIP и платные услуги</div>' +
+        '<button class="btn-primary" style="margin-bottom:8px" onclick="requestSbp(\'vip\')">👑 VIP на 30 дней — ' + state.prices.vip + ' ₽</button>' +
+        '<button class="btn-secondary" style="margin-bottom:8px" onclick="requestSbp(\'daypass\')">⚡ Дневной пропуск (24ч) — ' + state.prices.daypass + ' ₽</button>' +
+        '<button class="btn-secondary" onclick="if(tg) tg.close()">Вернуться в чат бота</button>';
     }
-    async function toggleRadar() { await api("/api/radar", { method: "POST" }); await refreshMe(); renderProfile(); }
+
+    async function toggleRadar() {
+      try {
+        const r = await api("/api/radar", { method: "POST" });
+        state.me.radar_enabled = r.radar_enabled;
+        haptic("light");
+        updateRadarUi();
+        if (!document.getElementById("view-profile").classList.contains("hidden")) {
+          renderProfile();
+        }
+        toast(r.radar_enabled ? "🔔 Радар включён" : "🔕 Радар выключен");
+      } catch (e) { toast(e.message); }
+    }
+
     async function refreshMe() {
       const d = await api("/api/me");
-      state.me = d.user; state.prices = d.prices_rub || {}; state.payDetails = d.pay_details || ""; state.botUsername = d.bot_username || "";
-      state.categories = d.categories || []; state.activeCities = d.active_cities || [];
+      state.me = d.user;
+      state.prices = d.prices_rub || {};
+      state.payDetails = d.pay_details || "";
+      state.botUsername = d.bot_username || "";
+      state.categories = d.categories || [];
+      state.activeCities = d.active_cities || [];
       return d;
     }
+
     async function init() {
-      if (!tg || !tg.initData) { document.getElementById("view-status").textContent = "Откройте через кнопку бота."; return; }
+      if (!tg || !tg.initData) {
+        document.getElementById("view-status").textContent = "Откройте приложение кнопкой внутри Telegram-бота.";
+        return;
+      }
       const d = await refreshMe();
       document.getElementById("view-status").classList.add("hidden");
-      document.getElementById("cr-cat").innerHTML = state.categories.map(c => '<option value="' + c.code + '">' + esc(c.label) + '</option>').join("");
+      document.getElementById("cr-cat").innerHTML = state.categories.map(function (c) {
+        return '<option value="' + c.code + '">' + esc(c.label) + '</option>';
+      }).join("");
+
       if (!d.registered) {
         document.getElementById("reg-name").value = d.tg_first_name || "";
+        if (!d.has_username) {
+          const w = document.getElementById("reg-warn");
+          w.textContent = "⚠️ В Telegram не задан @username. Укажите его в настройках, чтобы обмениваться контактами.";
+          w.classList.remove("hidden");
+        }
         document.getElementById("view-register").classList.remove("hidden");
         return;
       }
+
       state.selectedCity = state.me.city;
       document.getElementById("cr-city").value = state.me.city;
       const sel = document.getElementById("city-select");
-      const cities = Array.from(new Set([state.me.city, ...state.activeCities.map(x => x.city), "Онлайн"]));
-      sel.innerHTML = cities.map(c => '<option value="' + esc(c) + '">' + esc(c) + '</option>').join("");
-      sel.onchange = () => { state.selectedCity = sel.value; state.selectedCat = "all"; loadFeed(); };
+      const cities = Array.from(new Set([state.me.city].concat(state.activeCities.map(function (x) { return x.city; }), ["Онлайн"])));
+      sel.innerHTML = cities.map(function (c) {
+        return '<option value="' + esc(c) + '"' + (c === state.selectedCity ? " selected" : "") + '>' + esc(c) + '</option>';
+      }).join("");
+      sel.onchange = function () {
+        state.selectedCity = sel.value;
+        state.selectedCat = "all";
+        loadFeed();
+      };
+
+      updateRadarUi();
+      document.getElementById("top-bar").classList.remove("hidden");
       document.getElementById("bottom-nav").classList.remove("hidden");
       switchTab("feed");
     }
-    document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
-    document.getElementById("btn-register").onclick = async () => {
-      await api("/api/register", { method: "POST", body: JSON.stringify({
-        name: document.getElementById("reg-name").value, age: document.getElementById("reg-age").value,
-        city: document.getElementById("reg-city").value, bio: document.getElementById("reg-bio").value, referrer_id: refFromStart
-      })});
-      document.getElementById("view-register").classList.add("hidden");
-      await init();
+
+    document.querySelectorAll(".nav-btn").forEach(function (b) {
+      b.onclick = function () { switchTab(b.dataset.tab); };
+    });
+
+    document.getElementById("btn-register").onclick = async function (e) {
+      const btn = e.target;
+      btn.disabled = true;
+      try {
+        await api("/api/register", {
+          method: "POST",
+          body: JSON.stringify({
+            name: document.getElementById("reg-name").value,
+            age: document.getElementById("reg-age").value,
+            city: document.getElementById("reg-city").value,
+            bio: document.getElementById("reg-bio").value,
+            referrer_id: refFromStart
+          })
+        });
+        haptic("success");
+        document.getElementById("view-register").classList.add("hidden");
+        await init();
+      } catch (err) {
+        haptic("error");
+        toast(err.message);
+        btn.disabled = false;
+      }
     };
-    document.getElementById("btn-create").onclick = async () => {
-      await api("/api/events", { method: "POST", body: JSON.stringify({
-        category_code: document.getElementById("cr-cat").value, time_code: document.getElementById("cr-time").value,
-        format_code: document.getElementById("cr-fmt").value, city: document.getElementById("cr-city").value,
-        description: document.getElementById("cr-desc").value
-      })});
-      document.getElementById("cr-desc").value = "";
-      toast("Опубликовано!"); switchTab("my");
+
+    document.getElementById("btn-create").onclick = async function (e) {
+      const btn = e.target;
+      btn.disabled = true;
+      try {
+        await api("/api/events", {
+          method: "POST",
+          body: JSON.stringify({
+            category_code: document.getElementById("cr-cat").value,
+            time_code: document.getElementById("cr-time").value,
+            format_code: document.getElementById("cr-fmt").value,
+            city: document.getElementById("cr-city").value,
+            description: document.getElementById("cr-desc").value
+          })
+        });
+        haptic("success");
+        document.getElementById("cr-desc").value = "";
+        toast("✅ Движ опубликован!");
+        switchTab("my");
+      } catch (err) {
+        haptic("error");
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+      }
     };
-    init().catch(e => { document.getElementById("view-status").textContent = e.message; });
+
+    init().catch(function (e) {
+      document.getElementById("view-status").textContent = e.message;
+    });
   </script>
 </body>
 </html>
