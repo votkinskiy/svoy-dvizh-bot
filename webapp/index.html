@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -42,17 +42,31 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       box-shadow: 0 10px 24px rgba(255, 87, 108, 0.22);
       margin-bottom: 14px;
     }
     .hero-title { font-size: 23px; font-weight: 800; letter-spacing: 0.4px; margin: 0; }
     .hero-sub { font-size: 13px; opacity: 0.92; margin-top: 4px; font-weight: 500; }
     .hero-pin {
-      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.24);
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 25px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.12) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(180, 45, 55, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+    }
+    .hero-pin svg {
+      width: 34px;
+      height: 34px;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(160, 40, 45, 0.22));
     }
 
     /* Строка города */
@@ -223,7 +237,21 @@
         <h1 class="hero-title">СВОЙ ДВИЖ</h1>
         <div class="hero-sub">Находи компанию на сегодня в твоём городе ✨</div>
       </div>
-      <div class="hero-pin">📍</div>
+      <div class="hero-pin">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="pinGrad" x1="16" y1="8" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFE1D2" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="32" cy="56" rx="12" ry="3.5" fill="rgba(160, 40, 45, 0.22)" />
+          <path d="M32 6C19.85 6 10 15.85 10 28C10 41.2 26.8 53.1 30.8 55.7C31.53 56.17 32.47 56.17 33.2 55.7C37.2 53.1 54 41.2 54 28C54 15.85 44.15 6 32 6Z" fill="url(#pinGrad)" />
+          <circle cx="32" cy="27" r="9.5" fill="#FF6E5E" fill-opacity="0.9" />
+          <circle cx="32" cy="27" r="4.5" fill="#FFFFFF" />
+          <path d="M51 9L52.6 13.4L57 15L52.6 16.6L51 21L49.4 16.6L45 15L49.4 13.4L51 9Z" fill="#FFFFFF" fill-opacity="0.95" />
+        </svg>
+      </div>
     </div>
 
     <div id="view-status" class="empty">
